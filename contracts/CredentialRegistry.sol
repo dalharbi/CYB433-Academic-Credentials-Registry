@@ -118,14 +118,52 @@ contract CredentialRegistry {
 
 
 
-    // Credential issuance (Student 3)
+    // Credential issuance (Rahaf Alkadi)
 
     function issueCredential(
-        bytes32 /* credentialId */,
-        bytes32 /* holderIdHash */,
-        bytes32 /* documentHash */
+        bytes32 credentialId,
+        bytes32 holderIdHash,
+        bytes32 documentHash
     ) external onlyAuthorizedIssuer {
-        revert("TODO Student 3: issue credential");
+        // Validate nonzero inputs
+        if (
+            credentialId == bytes32(0) ||
+            holderIdHash == bytes32(0) ||
+            documentHash == bytes32(0)
+        ){
+            revert EmptyHash();
+        }
+
+        // Prevent duplicate credential IDs
+        if (credentials[credentialId].status != CredentialStatus.None) {
+            revert CredentialAlreadyExists();
+        }
+
+        // Prevent duplicate document hashes
+        if (documentHashUsed[documentHash]) {
+            revert DocumentHashAlreadyUsed();
+        }
+
+        // Store the new credential as Active
+        credentials[credentialId] = Credential({
+            issuer: msg.sender,
+            issuedAt: uint64(block.timestamp),
+            status: CredentialStatus.Active,
+            documentHash: documentHash,
+            holderIdHash: holderIdHash,
+            revocationReasonHash: bytes32(0),
+            revokedAt: 0
+        });
+
+        // Mark the document hash as used
+        documentHashUsed[documentHash] = true;
+
+        // Emit the credential issuance event
+        emit CredentialIssued(
+            credentialId,
+            msg.sender,
+            documentHash
+        );
     }
 
 
