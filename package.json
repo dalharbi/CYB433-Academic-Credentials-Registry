@@ -1,0 +1,14 @@
+{
+  "name": "cyb433-academic-credentials-registry",
+  "version": "1.0.0",
+  "description": "CYB433 Case 1 - Academic Credentials Registry",
+  "scripts": {
+    "test": "hardhat test",
+    "coverage": "hardhat coverage"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0",
+    "solidity-coverage": "^0.8.12"
+  }
+}
