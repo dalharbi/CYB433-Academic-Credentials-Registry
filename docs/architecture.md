@@ -18,7 +18,7 @@ The design answers the domain security challenge as follows:
 
 | Role | Description | Privileges |
 |---|---|---|
-| System Admin | Governs the registry. Set to the deployer in the constructor. | Add/remove issuers, start admin transfer, emergency-revoke a credential. Cannot issue credentials. |
+| System Admin | Governs the registry. Set to the deployer in the constructor. | Add/remove issuers and emergency-revoke a credential. Cannot issue credentials. |
 | Authorized Issuer | A university wallet approved by the Admin. | Issue credentials and revoke credentials it issued. |
 | Public Verifier | Any employer, institution, or member of the public. | Read credential status and verify a presented document hash. No state-changing privileges. |
 
@@ -86,7 +86,6 @@ The credential ID is the mapping key, so it is not stored again inside the struc
 
 ```solidity
 address public admin;
-address public pendingAdmin;
 
 mapping(address => Issuer) public issuers;
 mapping(bytes32 => Credential) public credentials;
@@ -96,15 +95,13 @@ mapping(bytes32 => bool) public documentHashUsed;
 - `issuers` records which university addresses may issue credentials.
 - `credentials` stores one credential record per unique credential ID.
 - `documentHashUsed` prevents the same credential document from being registered twice under different IDs.
-- `pendingAdmin` supports a two-step admin transfer, reducing the risk of transferring control to a wrong or inaccessible address.
+- `admin` is fixed to the deployer in the constructor. Admin transfer is intentionally out of scope, keeping governance simple for this project.
 
 ## 5. Function signatures
 
 ```solidity
 constructor()
 
-function transferAdmin(address newAdmin) external onlyAdmin
-function acceptAdmin() external
 
 function addIssuer(address issuer, bytes32 institutionIdHash) external onlyAdmin
 function removeIssuer(address issuer) external onlyAdmin
@@ -136,8 +133,6 @@ function revokeCredential(bytes32 credentialId, bytes32 reasonHash) external
 An event is emitted for every state change:
 
 ```solidity
-event AdminTransferStarted(address indexed currentAdmin, address indexed pendingAdmin);
-event AdminTransferred(address indexed previousAdmin, address indexed newAdmin);
 event IssuerAdded(address indexed issuer, bytes32 institutionIdHash);
 event IssuerRemoved(address indexed issuer);
 event CredentialIssued(
@@ -190,14 +185,12 @@ Custom errors are clearer for tests using `revertedWithCustomError` and are norm
 15. `reasonHash` must be non-zero. The readable revocation reason stays off-chain; only its hash is stored.
 16. Revocation sets the status to `Revoked`, records `revokedAt`, stores `reasonHash`, and emits `CredentialRevoked`.
 17. A revoked credential cannot be revoked again or reactivated.
-18. Admin transfer is two-step: the current Admin nominates `pendingAdmin`, and the pending Admin must call `acceptAdmin`.
+18. The Admin is fixed to the deployer in the constructor; there is no admin-transfer function in this design.
 
 ## 9. Access-control matrix
 
 | Function | Admin | Authorized Issuer | Public |
 |---|:---:|:---:|:---:|
-| `transferAdmin` | Yes | No | No |
-| `acceptAdmin` | Pending Admin only | No, unless separately nominated and not an issuer | No |
 | `addIssuer` | Yes | No | No |
 | `removeIssuer` | Yes | No | No |
 | `isAuthorizedIssuer` | Yes | Yes | Yes |
@@ -267,14 +260,14 @@ coverage
 
 ## 12. Handoff boundaries
 
-- **Student 2:** Implements Admin/issuer access control, custom modifiers, issuer authorization/removal, admin transfer, validation, and related events.
+- **Student 2:** Implements Admin/issuer access control, custom modifiers, issuer authorization/removal, validation, and related events.
 - **Student 3:** Implements credential issuance, duplicate prevention, input validation, and issuance events.
 - **Student 4:** Implements verification, credential retrieval, revocation rules, lifecycle transitions, and privacy justification.
 - **Students 5–9:** Build tests, security analysis, gas work, and deployment on the locked signatures above. They should not rename functions, events, errors, or struct fields without updating every dependent part.
 
 ## 13. Report-ready architecture text
 
-> The Academic Credentials Registry separates governance, issuance, and verification. The System Admin governs which university wallets are authorized issuers but cannot issue credentials. An authorized university issues a credential by recording a unique credential ID, a salted holder-identifier hash, and a document hash. The graduate's personal data and the credential document remain off-chain, so public verification does not expose private information. A credential begins in the `Active` state and may move once to the terminal `Revoked` state. The issuing university may revoke its own credential, while the Admin may perform an emergency revocation if an issuer is compromised or removed. Duplicate credential IDs and document hashes are rejected to prevent fraudulent duplicate claims. Events are emitted for issuer changes, issuance, revocation, and admin transfer, creating a public audit trail without publishing personal data.
+> The Academic Credentials Registry separates governance, issuance, and verification. The System Admin governs which university wallets are authorized issuers but cannot issue credentials. An authorized university issues a credential by recording a unique credential ID, a salted holder-identifier hash, and a document hash. The graduate's personal data and the credential document remain off-chain, so public verification does not expose private information. A credential begins in the `Active` state and may move once to the terminal `Revoked` state. The issuing university may revoke its own credential, while the Admin may perform an emergency revocation if an issuer is compromised or removed. Duplicate credential IDs and document hashes are rejected to prevent fraudulent duplicate claims. Events are emitted for issuer changes, issuance, and revocation, creating a public audit trail without publishing personal data.
 
 ## 14. Viva preparation for Student 1
 
@@ -286,5 +279,5 @@ Be ready to explain:
 - Why revocation is terminal: a withdrawn credential must not become valid again without a new, auditable issuance.
 - Why removing an issuer does not invalidate its earlier credentials: those credentials were issued while the university was trusted; suspicious individual credentials can still be emergency-revoked.
 - Why hashes need salt: predictable identifiers can be guessed and checked against an unsalted hash.
-- What happens if the Admin key is stolen: the attacker could authorize malicious issuers or emergency-revoke credentials, so in production the Admin should be a multisignature wallet with monitored key rotation. The two-step transfer reduces accidental transfer but does not solve key theft by itself.
+- What happens if the Admin key is stolen: the attacker could authorize malicious issuers or emergency-revoke credentials, so in production the Admin should be a multisignature wallet. Because this design has no admin-transfer function, protecting that wallet is essential.
 - Why the credential ID is not duplicated inside the struct: it is already the mapping key, so storing it again wastes gas.

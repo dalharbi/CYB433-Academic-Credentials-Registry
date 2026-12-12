@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-/// @title CredentialRegistry — Academic Credentials Registry (CYB433, Case 1)
-/// @notice Student 1 skeleton: locked architecture, data model, events,
+/// @notice Dana Hasan: locked architecture, data model, events,
 ///         custom errors and function signatures. Function bodies marked
+
 ///         TODO are implemented by Students 2-4 on these exact signatures.
+
 ///         Personal data and credential documents stay off-chain; only
 ///         hashes are stored on-chain. See docs/architecture.md.
+
 contract CredentialRegistry {
-    // ------------------------------------------------------------------
-    // Data model (Student 1)
-    // ------------------------------------------------------------------
+    // Data model (Dana Hasan)
 
     enum CredentialStatus {
-        None, // default for a non-existent mapping entry
+        None, // default, for not existent 
         Active,
-        Revoked // terminal: a revoked credential can never be reactivated
+        Revoked // permenant: a revoked credential can never be reactivated
     }
 
     struct Issuer {
@@ -35,7 +35,6 @@ contract CredentialRegistry {
     }
 
     address public admin;
-    address public pendingAdmin;
 
     mapping(address => Issuer) public issuers;
     mapping(bytes32 => Credential) public credentials;
@@ -45,8 +44,6 @@ contract CredentialRegistry {
     // Events (one for every state change)
     // ------------------------------------------------------------------
 
-    event AdminTransferStarted(address indexed currentAdmin, address indexed pendingAdmin);
-    event AdminTransferred(address indexed previousAdmin, address indexed newAdmin);
     event IssuerAdded(address indexed issuer, bytes32 institutionIdHash);
     event IssuerRemoved(address indexed issuer);
     event CredentialIssued(
@@ -101,13 +98,6 @@ contract CredentialRegistry {
     // Student 2 — Access control & issuer management
     // ------------------------------------------------------------------
 
-    function transferAdmin(address /* newAdmin */) external onlyAdmin {
-        revert("TODO Student 2: two-step admin transfer");
-    }
-
-    function acceptAdmin() external {
-        revert("TODO Student 2: accept pending admin");
-    }
 
     function addIssuer(address /* issuer */, bytes32 /* institutionIdHash */)
         external
