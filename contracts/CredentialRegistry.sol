@@ -101,16 +101,32 @@ contract CredentialRegistry {
 
     // Access control & issuer management (Student 2)
 
-    function addIssuer(address /* issuer */, bytes32 /* institutionIdHash */)
-        external
-        onlyAdmin
-    {
-        revert("TODO Student 2: authorize issuer");
-    }
+    function addIssuer(address issuer, bytes32 institutionIdHash)
+    external
+    onlyAdmin
+{
+    if (issuer == address(0)) revert ZeroAddress();
+    if (issuer == admin) revert Unauthorized();
+    if (issuers[issuer].isAuthorized) revert IssuerAlreadyExists();
+    if (institutionIdHash == bytes32(0)) revert EmptyHash();
 
-    function removeIssuer(address /* issuer */) external onlyAdmin {
-        revert("TODO Student 2: remove issuer");
-    }
+    issuers[issuer] = Issuer({
+        isAuthorized: true,
+        authorizedAt: uint64(block.timestamp),
+        institutionIdHash: institutionIdHash
+    });
+
+    emit IssuerAdded(issuer, institutionIdHash);
+}
+
+    function removeIssuer(address issuer) external onlyAdmin {
+    if (issuer == address(0)) revert ZeroAddress();
+    if (!issuers[issuer].isAuthorized) revert IssuerNotFound();
+
+    issuers[issuer].isAuthorized = false;
+
+    emit IssuerRemoved(issuer);
+}
 
     function isAuthorizedIssuer(address issuer) external view returns (bool) {
         return issuers[issuer].isAuthorized;
