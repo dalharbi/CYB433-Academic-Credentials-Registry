@@ -99,7 +99,7 @@ contract CredentialRegistry {
 
 
 
-    // Access control & issuer management (Student 2)
+    // Access control & issuer management (Lama Alamri)
 
     function addIssuer(address issuer, bytes32 institutionIdHash)
     external
