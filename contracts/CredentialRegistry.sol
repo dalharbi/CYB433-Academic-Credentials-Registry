@@ -184,32 +184,88 @@ contract CredentialRegistry {
 
 
 
-    // Verification, retrieval & revocation (Student 4)
+    // Verification, retrieval & revocation (Mayar Aljayar)
 
-    ///  Must return false (not revert) for a missing credential, a
-    ///      revoked credential, or a mismatched document hash.
-    function verifyCredential(bytes32 /* credentialId */, bytes32 /* documentHash */)
+    function verifyCredential(bytes32 credentialId, bytes32 documentHash)
         external
         view
         returns (bool)
     {
-        revert("TODO Student 4: verify credential");
+        Credential storage credential = credentials[credentialId];
+
+        if (credential.status != CredentialStatus.Active) {
+            return false;
+        }
+
+        if (credential.documentHash != documentHash) {
+            return false;
+        }
+
+        return true;
     }
 
-    ///  Must revert with CredentialNotFound for a missing credential.
-    function getCredential(bytes32 /* credentialId */)
+    /// Must revert with CredentialNotFound for a missing credential.
+    function getCredential(bytes32 credentialId)
         external
         view
         returns (Credential memory)
     {
-        revert("TODO Student 4: get credential");
+        Credential storage credential = credentials[credentialId];
+
+        if (credential.status == CredentialStatus.None) {
+            revert CredentialNotFound();
+        }
+
+        return credential;
     }
 
-    ///  Callable by the issuing university (while still authorized)
-    ///      or by the Admin as an emergency revocation — check explicitly.
-    function revokeCredential(bytes32 /* credentialId */, bytes32 /* reasonHash */)
+    /// Callable by the issuing university while authorized,
+    /// or by the Admin as an emergency revocation.
+    function revokeCredential(bytes32 credentialId, bytes32 reasonHash)
         external
     {
-        revert("TODO Student 4: revoke credential");
+        Credential storage credential = credentials[credentialId];
+
+        // Check that the credential exists.
+        if (credential.status == CredentialStatus.None) {
+            revert CredentialNotFound();
+        }
+
+        // Check that the reason hash is not empty.
+        if (reasonHash == bytes32(0)) {
+            revert EmptyHash();
+        }
+
+        // Prevent revoking an already revoked credential.
+        if (credential.status != CredentialStatus.Active) {
+            revert InvalidStatusTransition();
+        }
+
+        // Admin can revoke any credential in an emergency.
+        if (msg.sender != admin) {
+
+            // Only the original issuing university can revoke.
+            if (msg.sender != credential.issuer) {
+                revert NotCredentialIssuer();
+            }
+
+            // The issuing university must still be authorized.
+            if (!issuers[msg.sender].isAuthorized) {
+                revert Unauthorized();
+            }
+        }
+
+        // Update the credential status and revocation details.
+        credential.status = CredentialStatus.Revoked;
+        credential.revokedAt = uint64(block.timestamp);
+        credential.revocationReasonHash = reasonHash;
+
+        // Emit the revocation event.
+        emit CredentialRevoked(
+            credentialId,
+            credential.issuer,
+            reasonHash
+        );
     }
-}
+
+ }
