@@ -1,0 +1,11 @@
+Gas Measurement - After Optimization
+Solidity compiler: 0.8.24
+EVM target: paris
+Optimizer: Enabled
+Optimizer runs: 200
+
+Contract Deployment: 750508 gas
+addIssuer: 70856 gas
+removeIssuer: 30366 gas
+issueCredential: 121077 gas
+revokeCredential: 78432 gas

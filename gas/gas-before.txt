@@ -1,0 +1,10 @@
+Gas Measurement - Before Optimization
+Solidity compiler: 0.8.24
+EVM target: paris
+Optimizer: Not explicitly enabled
+
+Contract Deployment: 1382305 gas
+addIssuer: 71706 gas
+removeIssuer: 30662 gas
+issueCredential: 122432 gas
+revokeCredential: 79509 gas
