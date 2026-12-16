@@ -33,7 +33,7 @@ contract CredentialRegistry {
         uint64 revokedAt;
     }
 
-    address public admin;
+    address public immutable admin;
 
     mapping(address => Issuer) public issuers;
     mapping(bytes32 => Credential) public credentials;
