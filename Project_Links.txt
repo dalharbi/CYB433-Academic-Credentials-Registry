@@ -1,0 +1,21 @@
+CYB433 – ACADEMIC CREDENTIALS REGISTRY
+PROJECT LINKS
+==================================================
+
+1. PUBLIC GITHUB REPOSITORY
+   https://github.com/dalharbi/CYB433-Academic-Credentials-Registry
+
+2. VERIFIED SMART CONTRACT – SEPOLIA TESTNET
+   Contract Name: CredentialRegistry
+   Contract Address: 0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09
+
+   Etherscan – Contract and Verification:
+   https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09
+
+   Etherscan – Contract Events:
+   https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09#events
+
+==================================================
+Course: CYB433
+Project: Case 1 – Academic Credentials Registry
+Network: Sepolia Testnet
