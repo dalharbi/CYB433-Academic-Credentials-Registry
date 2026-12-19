@@ -2,7 +2,7 @@
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
-describe("Student 6 - Security and Negative Testing", function () {
+describe("Jana - Security and Negative Testing", function () {
 
     let registry;
     let admin;
