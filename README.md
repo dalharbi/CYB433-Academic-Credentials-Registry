@@ -2,9 +2,10 @@
 
 ## Project Overview
 
-The Academic Credentials Registry is a blockchain-based system that allows authorized universities to issue academic credentials on-chain as hashes while keeping personal data off-chain.
+The Academic Credentials Registry is a blockchain-based system that allows authorized universities to issue academic credentials on-chain as cryptographic hashes while keeping personal data and original documents off-chain.
 
 The system enables anyone to verify a registered academic credential by checking its document hash and active status without exposing the graduate's personal information.
+
 ## Roles
 
 - **System Admin:** Adds and removes authorized issuers and can revoke credentials in emergencies. Cannot issue credentials.
@@ -25,10 +26,11 @@ Revocation is permanent and cannot be reversed.
 - Only the original issuing university, while still authorized, or the Admin can revoke credentials.
 - Personal information and original academic documents remain off-chain.
 - Only cryptographic hashes are stored on-chain to protect privacy.
+- Revoked credentials cannot be reactivated.
 
 ## Technologies Used
 
-- Solidity ^0.8.20
+- Solidity 0.8.24
 - Hardhat
 - JavaScript
 - Ethers.js
@@ -116,21 +118,69 @@ npm run coverage
 
 **Security Note:** Never upload the `.env` file or expose private keys. Use `.env.example` as a template only.
 
+## Smart Contract Functions
+
+The CredentialRegistry smart contract provides the following main functions:
+
+### Issuer Management
+
+- `addIssuer()` – Adds an authorized university.
+- `removeIssuer()` – Removes an authorized university.
+- `isAuthorizedIssuer()` – Checks whether an issuer is authorized.
+
+### Credential Management
+
+- `issueCredential()` – Registers a new academic credential.
+- `getCredential()` – Retrieves stored credential information.
+- `verifyCredential()` – Verifies whether a credential is active and its document hash matches.
+- `revokeCredential()` – Permanently revokes a credential.
+
+### Security Mechanisms
+
+- Role-based access control.
+- Custom error handling.
+- Duplicate credential ID prevention.
+- Duplicate document hash prevention.
+- Zero-address and empty-hash validation.
+- Restricted credential revocation.
+- Prevention of invalid credential status transitions.
+
+## Testing and Code Coverage
+
+The smart contract test suite was executed successfully.
+
+### Test Results
+
+- **Total Tests Passed:** 41/41
+
+### Code Coverage Results
+
+| Coverage Metric | Result |
+|---|---:|
+| Statement Coverage | 100% |
+| Branch Coverage | 100% |
+| Function Coverage | 100% |
+| Line Coverage | 100% |
+
+All reported coverage metrics reached 100%, with no uncovered lines reported in the coverage results.
+
 ## Sepolia Deployment
 
 - **Network:** Sepolia Testnet
 - **Contract Name:** CredentialRegistry
 - **Contract Address:**
 
-`0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09`
+`0xa9f6aa63965c335B152ea796f5725ea43ff5255B`
 
 - **Verified Smart Contract:**
 
-https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09#code
+https://sepolia.etherscan.io/address/0xa9f6aa63965c335B152ea796f5725ea43ff5255B#code
 
 - **Contract Events and Transactions:**
 
-https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09#events
+https://sepolia.etherscan.io/address/0xa9f6aa63965c335B152ea796f5725ea43ff5255B#events
+
+- **Deployment Status:** Successfully deployed and verified on Sepolia Testnet.
 
 ## GitHub Repository
 
@@ -156,6 +206,6 @@ AI tools were used as assistance during project development, documentation, and 
 
 ## Academic Project
 
-**Course:** CYB433
-**Project:** Case 1 – Academic Credentials Registry
+**Course:** CYB433  
+**Project:** Case 1 – Academic Credentials Registry  
 **Network:** Sepolia Testnet
