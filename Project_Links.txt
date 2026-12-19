@@ -1,21 +1,47 @@
-CYB433 – ACADEMIC CREDENTIALS REGISTRY
+ CYB433– ACADEMIC CREDENTIALS REGISTRY
+
 PROJECT LINKS
 ==================================================
 
 1. PUBLIC GITHUB REPOSITORY
-   https://github.com/dalharbi/CYB433-Academic-Credentials-Registry
+
+https://github.com/dalharbi/CYB433-Academic-Credentials-Registry
+
 
 2. VERIFIED SMART CONTRACT – SEPOLIA TESTNET
-   Contract Name: CredentialRegistry
-   Contract Address: 0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09
 
-   Etherscan – Contract and Verification:
-   https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09
+Contract Name: CredentialRegistry
 
-   Etherscan – Contract Events:
-   https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09#events
+Contract Address:
+0xa9f6aa63965c335B152ea796f5725ea43ff5255B
+
+Etherscan – Verified Contract and Source Code:
+https://sepolia.etherscan.io/address/0xa9f6aa63965c335B152ea796f5725ea43ff5255B#code
+
+Etherscan – Contract Events and Transactions:
+https://sepolia.etherscan.io/address/0xa9f6aa63965c335B152ea796f5725ea43ff5255B#events
+
+
+3. BLOCKCHAIN TRANSACTIONS – SEPOLIA
+
+Add Issuer:
+https://sepolia.etherscan.io/tx/0xe6a0ddcad835cee7fe9ccff94e4769396f07a724b36d41e3c2211fd75c33e323
+
+Issue Credential:
+https://sepolia.etherscan.io/tx/0xc63872d6c2f3eaa26e49510a864ea6cfe2c9393b322d823656068ee6db54ffd6
+
+Revoke Credential:
+https://sepolia.etherscan.io/tx/0x372553c2d1f05105ea477e17b6d193c56734152977eef5b31563ddc40c19be9c
+
 
 ==================================================
+
 Course: CYB433
+
 Project: Case 1 – Academic Credentials Registry
+
 Network: Sepolia Testnet
+
+Contract Verification: Successful – Exact Match
+
+==================================================

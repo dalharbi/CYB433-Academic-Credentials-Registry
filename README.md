@@ -1,8 +1,9 @@
+
 # CYB433 – Academic Credentials Registry
 
 ## Project Overview
 
-The Academic Credentials Registry is a blockchain-based system that allows authorized universities to issue academic credentials on-chain as hashes while keeping personal data off-chain.
+The Academic Credentials Registry is a blockchain-based system that allows authorized universities to issue academic credentials on-chain as cryptographic hashes while keeping personal data and original documents off-chain.
 
 The system enables anyone to verify the authenticity and status of an academic credential without exposing the graduate's personal information.
 
@@ -26,10 +27,11 @@ Revocation is permanent and cannot be reversed.
 - Only the issuing university or the Admin in an emergency can revoke credentials.
 - Personal information and original academic documents remain off-chain.
 - Only cryptographic hashes are stored on-chain to protect privacy.
+- Revoked credentials cannot be reactivated.
 
 ## Technologies Used
 
-- Solidity ^0.8.20
+- Solidity 0.8.24
 - Hardhat
 - JavaScript
 - Ethers.js
@@ -59,7 +61,8 @@ CYB433-Academic-Credentials-Registry/
 │
 ├── gas/
 │   ├── gas-before.txt
-│   └── gas-after.txt
+│   ├── gas-after.txt
+│   └── gas-reporter-after.txt
 │
 ├── .env.example
 ├── .gitignore
@@ -111,46 +114,55 @@ npm run coverage
 
 **Security Note:** Never upload the `.env` file or expose private keys. Use `.env.example` as a template only.
 
+## Smart Contract Functions
+
+The CredentialRegistry smart contract provides the following main functions:
+
+### Issuer Management
+
+- `addIssuer()` – Adds an authorized university.
+- `removeIssuer()` – Removes an authorized university.
+- `isAuthorizedIssuer()` – Checks whether an issuer is authorized.
+
+### Credential Management
+
+- `issueCredential()` – Registers a new academic credential.
+- `getCredential()` – Retrieves stored credential information.
+- `verifyCredential()` – Verifies whether a credential is active and its document hash matches.
+- `revokeCredential()` – Permanently revokes a credential.
+
+### Security Mechanisms
+
+- Role-based access control.
+- Custom error handling.
+- Duplicate credential ID prevention.
+- Duplicate document hash prevention.
+- Zero-address and empty-hash validation.
+- Restricted credential revocation.
+- Prevention of invalid credential status transitions.
+
+## Testing and Code Coverage
+
+The smart contract test suite was executed successfully.
+
+### Test Results
+
+- **Total Tests Passed:** 41/41
+
+### Code Coverage Results
+
+| Coverage Metric | Result |
+|---|---:|
+| Statement Coverage | 100% |
+| Branch Coverage | 100% |
+| Function Coverage | 100% |
+| Line Coverage | 100% |
+
+All reported coverage metrics reached 100%, with no uncovered lines reported in the coverage results.
+
 ## Sepolia Deployment
 
 - **Network:** Sepolia Testnet
 - **Contract Name:** CredentialRegistry
-- **Contract Address:**
-
-`0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09`
-
-- **Verified Smart Contract:**
-
-https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09#code
-
-- **Contract Events and Transactions:**
-
-https://sepolia.etherscan.io/address/0x81101AB8e531721aDB87D9F8b6aa4301adbD2E09#events
-
-## GitHub Repository
-
-https://github.com/dalharbi/CYB433-Academic-Credentials-Registry
-
-## Project Team
-
-| No. | Student Name | Student ID |
-|---|---|---|
-| 1 | Hajar Mohammed Sultan Al-Mutairi | 4452493 |
-| 2 | Jana Ahmed Sulaiman Al-Tayyar | 4452979 |
-| 3 | Lama Abdullah Al-Omari | 4454389 |
-| 4 | Rahaf Ayman Abdullah Al-Qadi | 4452822 |
-| 5 | Reema Manawer Al-Harbi | 4453480 |
-| 6 | Dana Fahad Mansour Al-Anzi | 4452304 |
-| 7 | Dana Hassan Ali Al-Jabri | 4453065 |
-| 8 | Mayar Waleed Al-Jayyar | 4451678 |
-| 9 | Lina Khalid Al-Oufi | 4451368 |
-
-## AI Usage Declaration
-
-AI tools were used as assistance during project development, documentation, and troubleshooting. All project members are responsible for reviewing and understanding their contributions.
-
-## Academic Project
-
-**Course:** CYB433
-**Project:** Case 1 – Academic Credentials Registry
-**Network:** Sepolia Testnet
+- **Deployment Status:** Successfully deployed
+- **Source Code
