@@ -45,6 +45,7 @@ CYB433-Academic-Credentials-Registry/
 │   └── CredentialRegistry.sol
 │
 ├── test/
+│   ├── .gitkeep
 │   ├── CredentialRegistry.test.js
 │   ├── CredentialRegistry.security.test.js
 │   └── gas.test.js
@@ -53,17 +54,22 @@ CYB433-Academic-Credentials-Registry/
 │   └── deploy.js
 │
 ├── audit/
+│   ├── .gitkeep
 │   ├── slither-initial.txt
 │   └── slither-final.txt
 │
 ├── gas/
+│   ├── .gitkeep
 │   ├── gas-before.txt
-│   └── gas-after.txt
+│   ├── gas-after.txt
+│   └── gas-reporter-after.txt
 │
 ├── .env.example
 ├── .gitignore
 ├── hardhat.config.js
 ├── package.json
+├── package-lock.json
+├── Project_Links.txt
 └── README.md
 ```
 
