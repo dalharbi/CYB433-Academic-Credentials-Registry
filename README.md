@@ -4,8 +4,7 @@
 
 The Academic Credentials Registry is a blockchain-based system that allows authorized universities to issue academic credentials on-chain as hashes while keeping personal data off-chain.
 
-The system enables anyone to verify the authenticity and status of an academic credential without exposing the graduate's personal information.
-
+The system enables anyone to verify a registered academic credential by checking its document hash and active status without exposing the graduate's personal information.
 ## Roles
 
 - **System Admin:** Adds and removes authorized issuers and can revoke credentials in emergencies. Cannot issue credentials.
@@ -23,7 +22,7 @@ Revocation is permanent and cannot be reversed.
 - Only authorized issuers can issue credentials.
 - Each credential ID and document hash can be registered only once.
 - Credentials are issued with Active status.
-- Only the issuing university or the Admin in an emergency can revoke credentials.
+- Only the original issuing university, while still authorized, or the Admin can revoke credentials.
 - Personal information and original academic documents remain off-chain.
 - Only cryptographic hashes are stored on-chain to protect privacy.
 
