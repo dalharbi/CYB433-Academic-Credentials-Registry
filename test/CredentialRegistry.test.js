@@ -2,7 +2,7 @@
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
-describe("Student 5 - Positive Functional Testing", function () {
+describe("Reema - Positive Functional Testing", function () {
 let registry;
 let admin;
 let issuer;
