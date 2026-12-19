@@ -4,8 +4,16 @@ EVM target: paris
 Optimizer: Enabled
 Optimizer runs: 200
 
+<<<<<<< HEAD
 Contract Deployment: 764638 gas
 addIssuer: 68665 gas
 removeIssuer: 28272 gas
 issueCredential: 121056 gas
 revokeCredential: 76436 gas
+=======
+Contract Deployment: 757933 gas
+addIssuer: 68665 gas
+removeIssuer: 28272 gas
+issueCredential: 121068 gas
+revokeCredential: 76335 gas
+>>>>>>> ab372b6 (Update final gas measurements)
