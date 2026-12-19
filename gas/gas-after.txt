@@ -4,8 +4,8 @@ EVM target: paris
 Optimizer: Enabled
 Optimizer runs: 200
 
-Contract Deployment: 2005040 gas
-addIssuer: 70245 gas
-removeIssuer: 29124 gas
-issueCredential: 123247 gas
-revokeCredential: 78297 gas
+Contract Deployment: 764638 gas
+addIssuer: 68665 gas
+removeIssuer: 28272 gas
+issueCredential: 121056 gas
+revokeCredential: 76436 gas
