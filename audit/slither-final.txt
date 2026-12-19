@@ -1,6 +1,3 @@
-'npx hardhat clean' running (wd: C:\Users\d9906\OneDrive\Desktop\CYB433-Academic-Credentials-Registry)
-'npx hardhat clean --global' running (wd: C:\Users\d9906\OneDrive\Desktop\CYB433-Academic-Credentials-Registry)
-'npx hardhat compile --force' running (wd: C:\Users\d9906\OneDrive\Desktop\CYB433-Academic-Credentials-Registry)
 INFO:Detectors:
 Detector: solc-version
 Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
